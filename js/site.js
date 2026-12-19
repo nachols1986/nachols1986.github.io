@@ -286,6 +286,13 @@ function applyLanguage(language) {
     if (value) el.setAttribute('aria-label', value);
   });
 
+  const cvHref = currentLanguage === 'en'
+    ? 'jose_ignacio_lopez_saez_CV_EN.pdf'
+    : 'jose_ignacio_lopez_saez_CV_ES.pdf';
+  document.querySelectorAll('[data-cv-link]').forEach((el) => {
+    el.setAttribute('href', cvHref);
+  });
+
   langButtons.forEach((btn) => {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === currentLanguage));
   });
