@@ -803,7 +803,7 @@ p {
 
 .code-strip-header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
@@ -818,7 +818,7 @@ p {
 }
 
 .code-strip-header p {
-  margin: 0;
+  margin: 4px 0 0;
   font-size: 15px;
   color: var(--muted);
 }
@@ -898,7 +898,7 @@ p {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
   gap: var(--gap);
-  align-items: start;
+  align-items: stretch;
 }
 
 .experience-main-card {
@@ -977,6 +977,13 @@ p {
   display: flex;
   flex-direction: column;
   gap: var(--gap);
+  block-size: 100%;
+}
+
+.experience-side-stack > .side-card:first-child {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .side-card {
@@ -992,6 +999,10 @@ p {
   list-style: none;
   margin: 0;
   padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .side-list li {
